@@ -4,12 +4,29 @@ Questo documento descrive le procedure standard per il **provisioning**, la **ve
 
 ---
 
-## 1. Prerequisiti Locali
+## 1. Prerequisiti
+
+### 1.1 Account AWS e Sicurezza IAM
+
+> ⚠️ **Nota di sicurezza:** Non utilizzare mai l'account **Root** per eseguire Terraform o configurare la CLI locale. Crea sempre un utente IAM dedicato con permessi limitati.
+
+1. **Verifica o creazione dell'Account AWS:**
+   * **Account esistente:** Verifica di avere accesso alla Console AWS e che il metodo di fatturazione (*Billing*) sia attivo.
+   * **Nuovo account:** Registrati sul portale [AWS](https://amazon.com) (sono richiesti email, numero di telefono e una carta per la verifica).
+2. **Creazione dell'Utente IAM:**
+   * Accedi alla Console AWS e cerca il servizio **IAM** nella barra superiore.
+   * Nel menu laterale, seleziona **Utenti** (*Users*) > **Crea utente** (*Create user*) e assegna un nome descrittivo (es. `terraform-valheim`).
+   * Nella sezione **Imposta autorizzazioni**, seleziona *Collega direttamente le policy* (*Attach policies directly*) e assegna i permessi necessari per gestire **EC2** e **IAM** (es. `AmazonEC2FullAccess` e `IAMFullAccess`, oppure una policy custom con privilegio minimo).
+3. **Generazione delle Chiavi di Accesso (per AWS CLI):**
+   * Apri la scheda dell'utente appena creato > **Credenziali di sicurezza** (*Security credentials*) > **Crea chiave di accesso** (*Create access key* > caso d'uso *Command Line Interface (CLI)*).
+   * Salva immediatamente **Access Key ID** e **Secret Access Key** da utilizzare successivamente nel comando `aws configure` *(la chiave segreta non sarà più visibile dopo la chiusura di questa schermata)*.
+
+### 1.2 Prerequisiti Locali
 
 Prima di eseguire qualsiasi operazione, verificare che sulla postazione siano configurati:
 
 * **Terraform CLI** (`>= 1.5.0`)
-* **AWS CLI v2** configurata con credenziali IAM dotate di permessi su `EC2` e `IAM`:
+* **AWS CLI v2** configurata con le credenziali IAM generate al punto precedente:
   ```bash
   aws sts get-caller-identity
   ```
