@@ -1,9 +1,9 @@
 # 🎮 Lab 01: Hardened Dedicated Game Server on AWS
 
-![Terraform](https://shields.io/Terraform-%3E%3D1.5.0-7B42BC?logo=terraform&logoColor=white)
-![AWS](https://shields.io/AWS-eu--west--1-FF9900?logo=amazon-aws&logoColor=white)
-![Docker](https://shields.io/Docker-Valheim_Server-2496ED?logo=docker&logoColor=white)
-![Security](https://shields.io/Security-Zero--SSH-2EA44F)
+![Terraform](https://shields.io/badge/Terraform-%3E%3D1.5.0-7B42BC?logo=terraform&logoColor=white)
+![AWS](https://shields.io/badge/AWS-eu--west--1-FF9900?logo=amazon-aws&logoColor=white)
+![Docker](https://shields.io/badge/Docker-Valheim_Server-2496ED?logo=docker&logoColor=white)
+![Security](https://shields.io/badge/Security-Zero--SSH-2EA44F)
 
 > **Infrastructure as Code (IaC)** blueprint per il provisioning *on-demand* di un server multiplayer dedicato (**Valheim**) su AWS EC2, progettato secondo principi di **Zero-SSH Security**, **Immutable Infrastructure** e **FinOps**.
 
